@@ -5,4 +5,9 @@ module.exports = {
   compiler: {
     styledComponents: true,
   },
+  // Don't generate AGENTS.md on `next dev` / `next build`
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 };
