@@ -6,31 +6,33 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# ---- build: compile the Next.js app, then keep only production deps ----
+# ---- build: compile the Next.js app into a standalone server ----
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build && npm prune --omit=dev
+RUN npm run build
 
-# ---- runtime ----
+# ---- runtime: only the standalone server and static assets ----
 FROM node:24-alpine
 WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3001
+ENV HOSTNAME=0.0.0.0
 
 RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001 -G nodejs
 
-COPY --from=build --chown=nextjs:nodejs /app/package.json ./
-COPY --from=build --chown=nextjs:nodejs /app/next.config.js ./
-COPY --from=build --chown=nextjs:nodejs /app/node_modules ./node_modules
+# The standalone output bundles server.js with only the node_modules it uses;
+# static assets and public/ are not included in it and must be copied alongside.
+COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=build --chown=nextjs:nodejs /app/public ./public
-COPY --from=build --chown=nextjs:nodejs /app/.next ./.next
 
 USER nextjs
 
 EXPOSE 3001
 
-CMD ["npm", "start"]
+CMD ["node", "server.js"]

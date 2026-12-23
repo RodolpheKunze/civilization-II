@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
+  // Self-contained server in .next/standalone, used by the Docker image
+  output: 'standalone',
   devIndicators: false,
   compiler: {
     styledComponents: true,
