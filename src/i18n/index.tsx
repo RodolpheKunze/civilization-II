@@ -10,7 +10,7 @@ interface I18NContextData {
 
 const I18NContext = createContext<I18NContextData>({} as I18NContextData);
 
-const I18NProvider: React.FC = ({ children }) => {
+const I18NProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const defaultLocale = 'en';
 
   const [locale, setLocale] = useState<availableLanguagesTypes>(defaultLocale);

@@ -1,4 +1,3 @@
-import React from 'react';
 import Document, { DocumentContext } from 'next/document';
 
 export default class MyDocument extends Document {

@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 
-import { Modal, ModalOverlay, ModalContent, ModalCloseButton } from '@chakra-ui/react';
+import { CloseButton, Dialog, Portal } from '@chakra-ui/react';
 
 import { GiCardExchange } from 'react-icons/gi';
 import { BsArrowRight, BsArrowBarLeft } from 'react-icons/bs';
@@ -106,15 +106,27 @@ const Card: React.FC<CardProps> = ({ type, moveCard, moveCardToStart, index }) =
         </ChangeCardButton>
       </nav>
 
-      <Modal isOpen={modal} onClose={() => setModal(false)}>
-        <ModalOverlay />
-        <ModalContent>
-          <ModalContainer>
-            <ModalCloseButton />
-            <img src={`/cards/${locale}/${type}-${cardLevel}.jpg`} alt="Card" />
-          </ModalContainer>
-        </ModalContent>
-      </Modal>
+      <Dialog.Root open={modal} onOpenChange={(e) => setModal(e.open)}>
+        <Portal>
+          <Dialog.Backdrop />
+          <Dialog.Positioner>
+            <Dialog.Content>
+              <ModalContainer>
+                <Dialog.CloseTrigger asChild>
+                  <CloseButton
+                    size="sm"
+                    bg="white"
+                    _hover={{ bg: 'white' }}
+                    top="-20px"
+                    insetEnd="-20px"
+                  />
+                </Dialog.CloseTrigger>
+                <img src={`/cards/${locale}/${type}-${cardLevel}.jpg`} alt="Card" />
+              </ModalContainer>
+            </Dialog.Content>
+          </Dialog.Positioner>
+        </Portal>
+      </Dialog.Root>
     </Container>
   );
 };

@@ -36,3 +36,7 @@ yarn-error.log*
 #build
 /civilization-ii
 /my-app
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

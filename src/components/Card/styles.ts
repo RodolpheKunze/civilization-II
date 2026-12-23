@@ -67,10 +67,8 @@ export const ChangeCardButton = styled.button`
 `;
 
 export const ModalContainer = styled.div`
-  .chakra-modal__close-btn,
-  .chakra-modal__close-btn:hover {
-    background-color: #fff;
-    right: -20px;
-    top: -20px;
+  img {
+    display: block;
+    width: 100%;
   }
 `;

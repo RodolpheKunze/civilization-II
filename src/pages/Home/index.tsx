@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 
-import { Modal, ModalOverlay, ModalContent, ModalCloseButton } from '@chakra-ui/react';
+import { CloseButton, Dialog, Portal } from '@chakra-ui/react';
 
 import ReactCountryFlag from 'react-country-flag';
 import update from 'immutability-helper';
@@ -98,27 +98,27 @@ const Home: React.FC = () => {
       </header>
       <Grid>
         <Slot>
-          <SlotHeader background="tile-grassland.jpg">
+          <SlotHeader $background="tile-grassland.jpg">
             <p>1</p>
           </SlotHeader>
         </Slot>
         <Slot>
-          <SlotHeader background="tile-hills.jpg">
+          <SlotHeader $background="tile-hills.jpg">
             <p>2</p>
           </SlotHeader>
         </Slot>
         <Slot>
-          <SlotHeader background="tile-forest.jpg">
+          <SlotHeader $background="tile-forest.jpg">
             <p>3</p>
           </SlotHeader>
         </Slot>
         <Slot>
-          <SlotHeader background="tile-desert.jpg">
+          <SlotHeader $background="tile-desert.jpg">
             <p>4</p>
           </SlotHeader>
         </Slot>
         <Slot>
-          <SlotHeader background="tile-mountain.jpg">
+          <SlotHeader $background="tile-mountain.jpg">
             <p>5</p>
           </SlotHeader>
         </Slot>
@@ -134,10 +134,14 @@ const Home: React.FC = () => {
         })}
       </Grid>
 
-      <Modal isOpen={modal} onClose={() => setModal(false)} isCentered>
-        <ModalOverlay />
-        <ModalContent>
-          <ModalCloseButton />
+      <Dialog.Root open={modal} onOpenChange={(e) => setModal(e.open)} placement="center">
+        <Portal>
+          <Dialog.Backdrop />
+          <Dialog.Positioner>
+            <Dialog.Content>
+              <Dialog.CloseTrigger asChild>
+                <CloseButton size="sm" />
+              </Dialog.CloseTrigger>
 
           <ModalContainer>
             <header>
@@ -208,8 +212,10 @@ const Home: React.FC = () => {
               </p>
             </footer>
           </ModalContainer>
-        </ModalContent>
-      </Modal>
+            </Dialog.Content>
+          </Dialog.Positioner>
+        </Portal>
+      </Dialog.Root>
     </Container>
   );
 };
