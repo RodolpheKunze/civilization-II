@@ -36,13 +36,14 @@ export const Slot = styled.div`
 `;
 
 type SlotHeaderProps = {
-  background: string;
+  $background: string;
 };
-export const SlotHeader = styled.div.attrs<SlotHeaderProps>(({ background }) => ({
+// Transient ($) prop: styled-components v6 no longer filters unknown props from the DOM
+export const SlotHeader = styled.div.attrs<SlotHeaderProps>(({ $background }) => ({
   style: {
-    backgroundImage: `url(/${background})`,
+    backgroundImage: `url(/${$background})`,
   },
-}))<SlotHeaderProps>`
+}))`
   background-size: cover;
 
   padding: 10px 20px;

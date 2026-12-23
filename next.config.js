@@ -1,5 +1,8 @@
+/** @type {import('next').NextConfig} */
 module.exports = {
-  devIndicators: {
-    autoPrerender: false,
+  reactStrictMode: true,
+  devIndicators: false,
+  compiler: {
+    styledComponents: true,
   },
 };
